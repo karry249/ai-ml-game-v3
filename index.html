@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI & ML Academy — Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.12.0/dist/tf.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">AI & ML Academy — Pro</h1>
+      <nav>
+        <button id="nav-play" class="nav-btn">Playground</button>
+        <button id="nav-quiz" class="nav-btn">Quizzes</button>
+        <button id="nav-course" class="nav-btn">Courses</button>
+        <button id="nav-leader" class="nav-btn">Leaderboard</button>
+        <button id="nav-profile" class="nav-btn">Profile</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section id="overview" class="hero card">
+      <h2>Pro features: Decision-boundaries, server-side profiles & subscription</h2>
+      <p>Train models in-browser, save progress to your account, and try Pro features free for 7 days.</p>
+      <div class="cta-row">
+        <button id="start-now" class="primary">Start</button>
+        <button id="tour" class="secondary">Quick Tour</button>
+      </div>
+    </section>
+
+    <section id="playground" class="card hidden">
+      <div class="card-header">
+        <h3>On-device Playground (TensorFlow.js)</h3>
+        <div class="small muted">Decision boundary overlay and model saving (Pro features).</div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Task:
+            <select id="task-select">
+              <option value="binary">Binary classification (2D)</option>
+            </select>
+          </label>
+
+          <label>Samples: <input id="p-samples" type="number" value="300" min="20" max="2000"></label>
+          <label>Noise (0–1): <input id="p-noise" type="number" step="0.05" value="0.25" min="0" max="1"></label>
+
+          <button id="gen-data" class="primary">Generate Data</button>
+          <button id="train-local" class="primary">Train On-Device</button>
+          <button id="eval-local" class="secondary">Evaluate</button>
+          <button id="save-model" class="secondary">Save Model (Pro)</button>
+
+          <div class="small muted">Model info:</div>
+          <pre id="model-info" class="boxed small">No model yet</pre>
+        </div>
+
+        <div class="col">
+          <div style="position:relative">
+            <canvas id="plot" width="480" height="360" style="border-radius:8px"></canvas>
+            <canvas id="overlay" width="480" height="360" style="position:absolute;left:0;top:0;pointer-events:none"></canvas>
+          </div>
+          <div id="train-log" class="boxed small">Logs will appear here.</div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="link" id="back-to-menu">Back</button>
+      </div>
+    </section>
+
+    <section id="quizzes" class="card hidden">
+      <div class="card-header">
+        <h3>Quizzes & Levels</h3>
+        <div class="small muted">Progress saved to your profile when logged in. Earn badges for milestones.</div>
+      </div>
+
+      <div id="levels" class="levels-grid"></div>
+
+      <div id="quiz-area" class="hidden">
+        <h4 id="level-title"></h4>
+        <div id="q-area" class="card boxed"></div>
+        <div id="quiz-status" class="small muted"></div>
+        <div class="controls">
+          <button id="next-question" class="primary">Next</button>
+          <button id="finish-level" class="secondary">Finish Level</button>
+          <button id="back-to-levels" class="link">Back</button>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="link" id="back-to-menu-2">Back</button>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="card hidden">
+      <h3>Leaderboard</h3>
+      <div id="scores" class="boxed"></div>
+      <form id="score-form">
+        <input id="player" placeholder="Your name" required />
+        <input id="score" placeholder="Score" type="number" required />
+        <button type="submit" class="primary">Submit</button>
+      </form>
+      <div class="card-footer">
+        <button class="link" id="back-to-menu-3">Back</button>
+      </div>
+    </section>
+
+    <section id="profile" class="card hidden">
+      <h3>Profile</h3>
+      <div id="profile-area" class="boxed">
+        <div><strong id="profile-name">Guest</strong></div>
+        <div class="small muted">Status: <span id="profile-status">Not logged in</span></div>
+        <div class="small muted">Badges: <span id="profile-badges">None</span></div>
+        <div class="small muted">Points: <span id="profile-points">0</span></div>
+      </div>
+
+      <div id="auth-area">
+        <h4>Login / Register</h4>
+        <input id="reg-name" placeholder="Name" />
+        <input id="reg-email" placeholder="Email" />
+        <input id="reg-pass" placeholder="Password" type="password" />
+        <button id="btn-register" class="primary">Register</button>
+        <hr/>
+        <input id="login-email" placeholder="Email" />
+        <input id="login-pass" placeholder="Password" type="password" />
+        <button id="btn-login" class="primary">Login</button>
+        <button id="btn-logout" class="secondary hidden">Logout</button>
+        <div id="subscription-area" class="small muted"></div>
+      </div>
+
+      <div class="card-footer">
+        <button class="link" id="back-to-menu-4">Back</button>
+      </div>
+    </section>
+
+    <aside id="sidebar" class="card side">
+      <h4>Profile & Progress</h4>
+      <div id="profile">
+        <div><strong id="player-name">Guest</strong></div>
+        <div class="small muted">Badges: <span id="badges">None</span></div>
+        <div class="small muted">Total points: <span id="total-points">0</span></div>
+      </div>
+      <hr/>
+      <div>
+        <h5>Quick links</h5>
+        <button class="link" id="link-play">Open Playground</button><br/>
+        <button class="link" id="link-quiz">Open Quizzes</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container small muted">Built for learning — decision-boundary visuals and server-profile sync. Trial: 7 days.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
